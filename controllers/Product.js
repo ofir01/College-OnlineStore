@@ -46,7 +46,7 @@ const ProductPage = async (req, res) => {
         }))
 
         res.render('product-details', { productsData: products.toJSON(), otherProducts });
-        console.log(otherProducts);
+      //  console.log(otherProducts);
 
     } catch (error) {
         console.error(error);
