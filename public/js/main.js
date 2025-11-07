@@ -8,18 +8,18 @@ function onSubmitForm(event) {
   const query = new URLSearchParams(data).toString();
 
   fetch('/api/contact?' + query)
-  .then(response => response.json())
-  .then(data => {
-    if (data.success) {
-      notifyMessage('Form submitted successfully!');
-      event.target.reset();
-    }else{
-      notifyMessage('Error submitting form...'); 
-    }
-  });
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        notifyMessage('Form submitted successfully!');
+        event.target.reset();
+      } else {
+        notifyMessage('Error submitting form...');
+      }
+    });
 
 }
-if(contactFormMain) {
+if (contactFormMain) {
   contactFormMain.addEventListener('submit', onSubmitForm);
 }
 
@@ -370,7 +370,7 @@ const scrollUpButton = () => {
   if (document.documentElement.scrollTop > 500 && button) {
     button.classList.remove("-bottom-16");
     button.classList.add("z-40", "bottom-8");
-  } else if(button){
+  } else if (button) {
     button.classList.remove("z-40", "bottom-8");
     button.classList.add("-bottom-16");
   }
@@ -868,3 +868,6 @@ const sendEmail = () => {
       );
     });
 };
+
+
+

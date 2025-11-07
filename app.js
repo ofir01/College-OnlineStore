@@ -7,6 +7,8 @@ const path = require('path');
 const HomePageRoutes = require('./routes/Home');
 const ProductRoutes = require('./routes/Product');
 const ApiRoutes = require('./routes/Api');
+const Review = require('./routes/Review');
+
 const {sequelize} = require('./models');
 // products
 
@@ -22,6 +24,7 @@ app.use(express.static(path.join(__dirname,'public')));
 app.use('/product', ProductRoutes);
 app.use(HomePageRoutes);
 app.use('/api', ApiRoutes);
+app.use('/review', Review);
 
 // Homepage
 // app.get('/', HomeController.homePage);

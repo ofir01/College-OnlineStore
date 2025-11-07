@@ -21,11 +21,11 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.INTEGER,
             defaultValue: 0
         },
-        sku:{
+        sku: {
             allowNull: false,
             type: DataTypes.INTEGER
         },
-        stock:{
+        stock: {
             allowNull: false,
             type: DataTypes.INTEGER,
             defaultValue: 0
@@ -44,8 +44,9 @@ module.exports = (sequelize, DataTypes) => {
     })
 
     Product.associate = (models) => {
-        Product.hasMany(models.ProductImages, {foreignKey: 'product_id',as: 'images'});
-        Product.hasMany(models.ProductCategories, {foreignKey: 'product_id',as: 'ProductCategories'});
+        Product.hasMany(models.ProductImages, { foreignKey: 'product_id', as: 'images' });
+        Product.hasMany(models.ProductCategories, { foreignKey: 'product_id', as: 'ProductCategories' });
+        Product.hasMany(models.Review, { foreignKey: 'product_id', as: 'Review' });
     };
 
 
