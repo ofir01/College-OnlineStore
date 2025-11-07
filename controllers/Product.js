@@ -1,4 +1,4 @@
-const { Product, ProductImages, ProductCategories, Category } = require('../models');
+const { Product, ProductImages, ProductCategories, Category, Review } = require('../models');
 
 
 const ProductPage = async (req, res) => {
@@ -26,12 +26,18 @@ const ProductPage = async (req, res) => {
                             as: 'Category'
                         }
                     ]
+                }, {
+                    model: Review,
+                    required: false,
+                    as: 'Review',
+                    attributes: ['comment', 'rating', 'created_at'],
                 }
             ]
         });
 
 
 
+        console.log(products.toJSON().Review);
         //console.log(products.toJSON().ProductCategories[0].category_id);
 
         let otherProducts = await Product.findAll({
@@ -45,8 +51,10 @@ const ProductPage = async (req, res) => {
             url: p['images.url']
         }))
 
+        //console.log(otherProducts);
+
+
         res.render('product-details', { productsData: products.toJSON(), otherProducts });
-      //  console.log(otherProducts);
 
     } catch (error) {
         console.error(error);

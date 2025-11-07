@@ -476,111 +476,128 @@
                 </div>
               </div>
             </div>
-            <div class="tab-content-item invisible absolute w-full bg-white opacity-0">
-              <div class="my-5 flex flex-col items-center justify-center gap-5 sm:flex-row">
-                <div class="flex flex-col items-center gap-2">
-                  <span class="text-5xl">4,0</span>
-                  <div class="" data-rater="4"></div>
-                  <span class="flex items-center gap-1">
-                    <i class="bi bi-chat-quote flex"></i>
-                    93 Reviews
-                  </span>
+
+
+
+            <% let conter=0; for(let item of productsData.Review) { conter +=item.rating; } let average=(conter /
+              productsData.Review.length).toFixed(1); %>
+              <div class="tab-content-item invisible absolute w-full bg-white opacity-0">
+                <div class="my-5 flex flex-col items-center justify-center gap-5 sm:flex-row">
+                  <div class="flex flex-col items-center gap-2">
+                    <span class="text-5xl"><%= average %></span>
+                    <div class="" data-rater="<%= average %>"></div>
+                    <span class="flex items-center gap-1">
+                      <i class="bi bi-chat-quote flex"></i>
+                      <%= productsData.Review.length %> Reviews
+                    </span>
+                  </div>
+
+                  <div class="w-full max-w-[600px]">
+                    <div class="my-2 flex items-center gap-2">
+                      <span>5</span>
+                      <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
+                        <div class="absolute left-0 top-0 h-full w-[50%] rounded bg-primary-500"></div>
+                      </div>
+                    </div>
+                    <div class="my-2 flex items-center gap-2">
+                      <span>4</span>
+                      <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
+                        <div class="absolute left-0 top-0 h-full w-[40%] rounded bg-primary-500"></div>
+                      </div>
+                    </div>
+                    <div class="my-2 flex items-center gap-2">
+                      <span>3</span>
+                      <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
+                        <div class="absolute left-0 top-0 h-full w-[30%] rounded bg-primary-500"></div>
+                      </div>
+                    </div>
+                    <div class="my-2 flex items-center gap-2">
+                      <span>2</span>
+                      <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
+                        <div class="absolute left-0 top-0 h-full w-[20%] rounded bg-primary-500"></div>
+                      </div>
+                    </div>
+                    <div class="my-2 flex items-center gap-2">
+                      <span>1</span>
+                      <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
+                        <div class="absolute left-0 top-0 h-full w-[10%] rounded bg-primary-500"></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="w-full max-w-[600px]">
-                  <div class="my-2 flex items-center gap-2">
-                    <span>5</span>
-                    <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
-                      <div class="absolute left-0 top-0 h-full w-[50%] rounded bg-primary-500"></div>
-                    </div>
+
+                <div class="flex gap-5">
+                  <div class="hidden h-14 w-14 min-w-[3.5rem] overflow-hidden rounded-full shadow-md sm:block">
+                    <img class="h-full w-full object-cover" src="img/comments/profile_1.png" alt="profile_logo" />
                   </div>
-                  <div class="my-2 flex items-center gap-2">
-                    <span>4</span>
-                    <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
-                      <div class="absolute left-0 top-0 h-full w-[40%] rounded bg-primary-500"></div>
+
+                  <form action="/review" class="form-review flex w-full flex-col gap-2" method="GET">
+                    <input type="hidden" name="productId" id="productId" value="<%=productsData.id %>">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm uppercase">Your Valoration:</span>
+                      <div id="rater"></div>
+                      <input name="ratingvalue" class="rating-value hidden" type="number" value="" />
                     </div>
-                  </div>
-                  <div class="my-2 flex items-center gap-2">
-                    <span>3</span>
-                    <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
-                      <div class="absolute left-0 top-0 h-full w-[30%] rounded bg-primary-500"></div>
+                    <div class="h-20">
+                      <textarea name="reviewvalue"
+                        class="w-full resize-none overflow-y-auto rounded-lg border-2 border-gray-200 bg-white outline-none transition-all duration-300 focus:border-2 focus:border-primary-500 focus:ring-0"
+                        placeholder="Add a review..." required></textarea>
                     </div>
-                  </div>
-                  <div class="my-2 flex items-center gap-2">
-                    <span>2</span>
-                    <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
-                      <div class="absolute left-0 top-0 h-full w-[20%] rounded bg-primary-500"></div>
+                    <div>
+                      <button
+                        class="relative overflow-hidden rounded-lg bg-primary-500 p-2 font-bold text-white after:absolute after:left-2/4 after:top-2/4 after:h-0 after:w-0 after:rounded-lg after:bg-primary-400 after:transition-all after:duration-300 after:content-[''] hover:after:left-0 hover:after:top-0 hover:after:z-[3] hover:after:h-full hover:after:w-full"
+                        type="submit">
+                        <span class="relative z-[4]">Post review</span>
+                      </button>
                     </div>
-                  </div>
-                  <div class="my-2 flex items-center gap-2">
-                    <span>1</span>
-                    <div class="relative h-5 w-full overflow-hidden rounded bg-primary-500/50">
-                      <div class="absolute left-0 top-0 h-full w-[10%] rounded bg-primary-500"></div>
-                    </div>
-                  </div>
+                  </form>
                 </div>
-              </div>
-              <div class="flex gap-5">
-                <div class="hidden h-14 w-14 min-w-[3.5rem] overflow-hidden rounded-full shadow-md sm:block">
-                  <img class="h-full w-full object-cover" src="img/comments/profile_1.png" alt="profile_logo" />
-                </div>
-                <form class="form-review flex w-full flex-col gap-2" method="GET">
-                  <div class="flex items-center gap-2">
-                    <span class="text-sm uppercase">Your Valoration:</span>
-                    <div id="rater"></div>
-                    <input name="ratingvalue" class="rating-value hidden" type="number" value="" />
-                  </div>
-                  <div class="h-20">
-                    <textarea name="reviewvalue"
-                      class="w-full resize-none overflow-y-auto rounded-lg border-2 border-gray-200 bg-white outline-none transition-all duration-300 focus:border-2 focus:border-primary-500 focus:ring-0"
-                      placeholder="Add a review..." required></textarea>
-                  </div>
-                  <div>
-                    <button
-                      class="relative overflow-hidden rounded-lg bg-primary-500 p-2 font-bold text-white after:absolute after:left-2/4 after:top-2/4 after:h-0 after:w-0 after:rounded-lg after:bg-primary-400 after:transition-all after:duration-300 after:content-[''] hover:after:left-0 hover:after:top-0 hover:after:z-[3] hover:after:h-full hover:after:w-full"
-                      type="submit">
-                      <span class="relative z-[4]">Post review</span>
-                    </button>
-                  </div>
+
+                <form class="my-5 flex flex-col xs:flex-row xs:items-center xs:justify-between">
+                  <span class="text-lg font-bold uppercase">Reviews</span>
+                  <select
+                    class="nice-selectfocus:border-primary-500 focus:ring-0order-by rounded-lg border-2 border-gray-200 bg-white outline-none transition-all duration-300 focus:border-2">
+                    <option value="0">Most recent</option>
+                    <option value="1">Oldest</option>
+                    <option value="2">5 &#x2605;</option>
+                    <option value="3">4 &#x2605;</option>
+                    <option value="4">3 &#x2605;</option>
+                    <option value="5">2 &#x2605;</option>
+                    <option value="6">1 &#x2605;</option>
+                  </select>
                 </form>
-              </div>
-              <form class="my-5 flex flex-col xs:flex-row xs:items-center xs:justify-between">
-                <span class="text-lg font-bold uppercase">Reviews</span>
-                <select
-                  class="nice-selectfocus:border-primary-500 focus:ring-0order-by rounded-lg border-2 border-gray-200 bg-white outline-none transition-all duration-300 focus:border-2">
-                  <option value="0">Most recent</option>
-                  <option value="1">Oldest</option>
-                  <option value="2">5 &#x2605;</option>
-                  <option value="3">4 &#x2605;</option>
-                  <option value="4">3 &#x2605;</option>
-                  <option value="5">2 &#x2605;</option>
-                  <option value="6">1 &#x2605;</option>
-                </select>
-              </form>
-              <div class="mt-5 flex gap-5">
-                <div class="hidden h-14 w-14 min-w-[3.5rem] overflow-hidden rounded-full shadow-md sm:block">
-                  <img class="h-full w-full object-cover" src="img/comments/profile_1.png" alt="profile_logo" />
-                </div>
-                <div>
-                  <div class="flex items-center gap-2">
-                    <a class="font-bold hover:text-primary-500" href="#">
-                      John Doe
-                    </a>
-                    <span class="text-xs text-slate-400">2 feb. 11:28am</span>
-                  </div>
-                  <div class="" data-rater="4"></div>
-                  <p class="my-2">
-                    Everything perfect, the product arrived impeccable and I
-                    had no problem, very satisfied.
-                  </p>
-                  <div class="flex items-center gap-3">
-                    <div class="flex cursor-pointer items-center gap-1 text-sm text-slate-500 hover:text-primary-500">
-                      <i class="bi bi-pencil-square flex"></i>
-                      <span>Edit</span>
+
+                <% for(let item of productsData.Review) { %>
+                  <div class="mt-5 flex gap-5">
+                    <div class="hidden h-14 w-14 min-w-[3.5rem] overflow-hidden rounded-full shadow-md sm:block">
+                      <img class="h-full w-full object-cover" src="img/comments/profile_1.png" alt="profile_logo" />
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <a class="font-bold hover:text-primary-500" href="#">
+                          John Doe
+                        </a>
+                        <span class="text-xs text-slate-400">
+                          <%= item.createdAt%>
+                        </span>
+                      </div>
+                      <div class="" data-rater=<%=item.rating%>></div>
+                      <p class="my-2">
+                        <%= item.comment%>
+                      </p>
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="flex cursor-pointer items-center gap-1 text-sm text-slate-500 hover:text-primary-500">
+                          <i class="bi bi-pencil-square flex"></i>
+                          <span>Edit</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
+
+                  <% } %>
+
               </div>
-            </div>
           </div>
         </div>
       </div>
